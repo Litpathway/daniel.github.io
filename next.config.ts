@@ -1,14 +1,13 @@
 import type { NextConfig } from 'next'
 
 const nextConfig: NextConfig = {
+  // Static export for GitHub Pages
+  output: 'export',
+  // GitHub Pages serves from root for username.github.io repos
+  trailingSlash: true,
   images: {
-    remotePatterns: [
-      {
-        protocol: 'https',
-        hostname: '*.supabase.co',
-        pathname: '/storage/v1/object/public/**',
-      },
-    ],
+    // next/image optimisation requires a server; use unoptimized for static export
+    unoptimized: true,
   },
 }
 

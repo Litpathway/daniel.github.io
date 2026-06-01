@@ -50,7 +50,7 @@ export default function ProfileForm({ initialData, supabase, onSaved }: ProfileF
 
       if (error) throw error
 
-      await fetch('/api/revalidate', { method: 'POST' })
+
       toast('Profile saved!', 'success')
       onSaved()
     } catch (err) {

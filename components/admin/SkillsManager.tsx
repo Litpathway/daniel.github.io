@@ -72,7 +72,7 @@ export default function SkillsManager({ initialSkills, supabase, onSaved }: Skil
         if (insError) throw insError
       }
 
-      await fetch('/api/revalidate', { method: 'POST' })
+
       toast('Skills saved!', 'success')
       onSaved()
     } catch (err) {

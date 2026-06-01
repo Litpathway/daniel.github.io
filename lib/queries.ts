@@ -1,4 +1,7 @@
-import { createSupabaseServerClient } from './supabase/server'
+// Build-time data fetching for static export.
+// Uses a plain Supabase client (no cookies) — public-read RLS allows this.
+// Falls back to seed data when env vars aren't set (local dev, CI without secrets).
+import { createSupabaseBuildClient } from './supabase/build-client'
 import {
   SEED_PROFILE,
   SEED_STATS,
@@ -14,7 +17,7 @@ const isConfigured =
 
 export async function fetchProfile(): Promise<Profile> {
   if (!isConfigured) return SEED_PROFILE
-  const supabase = await createSupabaseServerClient()
+  const supabase = createSupabaseBuildClient()
   const { data, error } = await supabase
     .from('profile')
     .select('*')
@@ -26,7 +29,7 @@ export async function fetchProfile(): Promise<Profile> {
 
 export async function fetchStats(): Promise<Stat[]> {
   if (!isConfigured) return SEED_STATS
-  const supabase = await createSupabaseServerClient()
+  const supabase = createSupabaseBuildClient()
   const { data, error } = await supabase
     .from('stats')
     .select('*')
@@ -37,7 +40,7 @@ export async function fetchStats(): Promise<Stat[]> {
 
 export async function fetchServices(): Promise<Service[]> {
   if (!isConfigured) return SEED_SERVICES
-  const supabase = await createSupabaseServerClient()
+  const supabase = createSupabaseBuildClient()
   const { data, error } = await supabase
     .from('services')
     .select('*')
@@ -48,7 +51,7 @@ export async function fetchServices(): Promise<Service[]> {
 
 export async function fetchSkills(): Promise<Skill[]> {
   if (!isConfigured) return SEED_SKILLS
-  const supabase = await createSupabaseServerClient()
+  const supabase = createSupabaseBuildClient()
   const { data, error } = await supabase
     .from('skills')
     .select('*')
@@ -59,7 +62,7 @@ export async function fetchSkills(): Promise<Skill[]> {
 
 export async function fetchProjects(): Promise<Project[]> {
   if (!isConfigured) return SEED_PROJECTS
-  const supabase = await createSupabaseServerClient()
+  const supabase = createSupabaseBuildClient()
   const { data, error } = await supabase
     .from('projects')
     .select('*')

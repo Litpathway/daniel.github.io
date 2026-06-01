@@ -80,7 +80,7 @@ export default function ServicesManager({
         if (insError) throw insError
       }
 
-      await fetch('/api/revalidate', { method: 'POST' })
+
       toast('Services saved!', 'success')
       onSaved()
     } catch (err) {

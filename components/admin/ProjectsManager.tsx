@@ -139,7 +139,7 @@ export default function ProjectsManager({ initialProjects, supabase, onSaved }: 
         if (insError) throw insError
       }
 
-      await fetch('/api/revalidate', { method: 'POST' })
+
       toast('Projects saved!', 'success')
       onSaved()
     } catch (err) {

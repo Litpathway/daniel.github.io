@@ -137,7 +137,7 @@ export default function StatsManager({ initialStats, supabase, onSaved }: StatsM
         if (insError) throw insError
       }
 
-      await fetch('/api/revalidate', { method: 'POST' })
+
       toast('Stats saved!', 'success')
       onSaved()
     } catch (err) {
