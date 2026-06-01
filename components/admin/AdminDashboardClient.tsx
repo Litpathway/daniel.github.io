@@ -2,6 +2,7 @@
 
 import { useEffect, useState, useCallback } from 'react'
 import { useRouter } from 'next/navigation'
+import Link from 'next/link'
 import { createSupabaseBrowserClient } from '@/lib/supabase/client'
 
 import { ToastProvider } from '@/components/ui/Toast'
@@ -141,11 +142,11 @@ function AdminDashboard() {
       <header className="border-b border-line bg-bg-2 sticky top-0 z-40">
         <div className="max-w-7xl mx-auto px-6 h-14 flex items-center justify-between">
           <div className="flex items-center gap-4">
-            <a href="/" className="font-display font-700 text-lg text-txt hover:text-green transition-colors">
+            <Link href="/" className="font-display font-700 text-lg text-txt hover:text-green transition-colors">
               <span className="text-green">/</span>admin
-            </a>
+            </Link>
             <span className="text-line">|</span>
-            <a
+            <Link
               href="/"
               target="_blank"
               className="font-body text-xs text-txt-dim hover:text-green transition-colors flex items-center gap-1"
@@ -154,7 +155,7 @@ function AdminDashboard() {
               <svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" strokeWidth="1.5">
                 <path d="M2 8L8 2M5 2h3v3" />
               </svg>
-            </a>
+            </Link>
           </div>
           <button
             onClick={handleLogout}

@@ -251,7 +251,7 @@ export default function ProjectsManager({ initialProjects, supabase, onSaved }: 
                   currentUrl={proj.image}
                   supabase={supabase}
                   label="Project thumbnail"
-                  entityId={proj.id.startsWith('new-') ? `proj-${Date.now()}` : proj.id}
+                  entityId={proj.id.startsWith('new-') ? proj.id : proj.id}
                   onUploaded={(url) => update(i, { ...proj, image: url })}
                 />
               </div>

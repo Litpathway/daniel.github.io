@@ -1,36 +1,73 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Daniel Bolu — Portfolio
 
-## Getting Started
+Production-grade personal portfolio with a CMS admin panel. Built with Next.js 16, Tailwind CSS v4, and Supabase.
 
-First, run the development server:
+## Stack
+
+- **Next.js 16** (App Router, TypeScript strict)
+- **Tailwind CSS v4** — design tokens in `@theme`
+- **Supabase** — Postgres (content), Auth (email/password), Storage (images)
+- **@supabase/ssr** — server-side auth in middleware and Server Components
+
+## Local development
 
 ```bash
+cp .env.local.example .env.local
+# Fill in your Supabase URL and anon key
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+The site works without Supabase configured — it renders the hardcoded seed data from `lib/seed-data.ts`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Supabase setup
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+1. Create a project at [supabase.com](https://supabase.com)
+2. In the SQL Editor, run `supabase/schema.sql`
+3. Run `supabase/seed.sql` to seed all content
+4. Go to **Storage → New bucket**, create a bucket named `portfolio`, set it to **Public**
+5. Back in the SQL Editor run the two storage policies at the bottom of `schema.sql`
+6. In **Auth → Settings → Auth**, disable public sign-ups
+7. In **Auth → Users**, create your admin account manually
+8. Back in the SQL Editor: `insert into admins (email) values ('your@email.com');`
+9. Add to `.env.local`:
+   ```
+   NEXT_PUBLIC_SUPABASE_URL=https://your-project.supabase.co
+   NEXT_PUBLIC_SUPABASE_ANON_KEY=your-anon-key
+   ```
 
-## Learn More
+## Admin panel
 
-To learn more about Next.js, take a look at the following resources:
+Visit `/admin/login` and sign in with your Supabase Auth credentials. The dashboard lets you edit every text field and upload/replace every image. Changes persist immediately in Postgres + Storage and trigger an ISR revalidation of the public site.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Deploy to Vercel
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+1. Push this repo to GitHub
+2. Import the repo in [vercel.com/new](https://vercel.com/new)
+3. Add the two env vars under **Settings → Environment Variables**:
+   - `NEXT_PUBLIC_SUPABASE_URL`
+   - `NEXT_PUBLIC_SUPABASE_ANON_KEY`
+4. Deploy — the build passes cleanly with no Supabase connection required
 
-## Deploy on Vercel
+## Project structure
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```
+app/
+  page.tsx                  # Public site (ISR, revalidate=60)
+  admin/
+    page.tsx                # Admin wrapper (force-dynamic)
+    login/page.tsx          # Login wrapper (force-dynamic)
+  api/revalidate/route.ts   # On-demand ISR after admin save
+components/
+  sections/                 # Nav, Hero, About, Services, Work, Toolkit, Cta, Footer
+  admin/                    # Dashboard managers + ImageUpload
+  ui/                       # Button, Badge, Toast, RevealOnScroll, CountUp, SkillBar
+lib/
+  supabase/                 # server.ts, client.ts, types.ts
+  queries.ts                # Typed fetchers with seed fallback
+  seed-data.ts              # Default content
+proxy.ts                    # Next.js 16 auth guard for /admin
+supabase/
+  schema.sql                # Full schema + RLS + storage policies
+  seed.sql                  # Seed data
+```

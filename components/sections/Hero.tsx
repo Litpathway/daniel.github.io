@@ -160,11 +160,6 @@ export default function Hero({ profile, badges }: HeroProps) {
                   'bottom-16 -left-12',
                   '-right-10 top-1/2 -translate-y-1/2',
                 ]
-                const floatClass = [
-                  'float-badge-1',
-                  'float-badge-2',
-                  'float-badge-3',
-                ]
                 const animStyle = {
                   animation: `${['float-badge-1','float-badge-2','float-badge-3'][i]} ${['3.2s','4s','3.6s'][i]} ease-in-out infinite`,
                   animationDelay: `${i * 0.4}s`,
