@@ -3,7 +3,7 @@ name: Deploy to GitHub Pages
 on:
   push:
     branches: [main]
-  workflow_dispatch:   # lets you trigger a manual rebuild from the GitHub UI
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -30,11 +30,11 @@ jobs:
       - name: Build static export
         run: npm run build
         env:
-          # These secrets let the build fetch live Supabase content.
-          # Set them under Settings → Secrets → Actions in your GitHub repo.
-          # Without them the build uses the hardcoded seed data instead.
           NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
           NEXT_PUBLIC_SUPABASE_ANON_KEY: ${{ secrets.NEXT_PUBLIC_SUPABASE_ANON_KEY }}
+          # Repo is litpathway/daniel.github.io so GitHub Pages serves it at
+          # /daniel.github.io/. Remove this line if you set up a custom domain.
+          NEXT_PUBLIC_BASE_PATH: /daniel.github.io
 
       - uses: actions/configure-pages@v4
       - uses: actions/upload-pages-artifact@v3
