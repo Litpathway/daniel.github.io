@@ -1,0 +1,163 @@
+@import "tailwindcss";
+
+/* ─── Design Tokens ─────────────────────────────────────────── */
+@theme {
+  /* Colors */
+  --color-bg:          #0e1014;
+  --color-bg-2:        #14171d;
+  --color-card:        #181c23;
+  --color-card-2:      #1e232b;
+  --color-line:        #272d36;
+  --color-green:       #2fe07f;
+  --color-green-deep:  #1fb866;
+  --color-amber:       #e6b54f;
+  --color-txt:         #eef1f3;
+  --color-txt-dim:     #939aa6;
+  --color-txt-dimmer:  #636b78;
+  --color-on-green:    #06120b;
+
+  /* Fonts */
+  --font-display: var(--font-bricolage), system-ui, sans-serif;
+  --font-body:    var(--font-jakarta), system-ui, sans-serif;
+  --font-mono:    var(--font-jetbrains), monospace;
+
+  /* Border radius */
+  --radius-card: 18px;
+  --radius-pill: 30px;
+}
+
+/* ─── Base ──────────────────────────────────────────────────── */
+:root {
+  color-scheme: dark;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #0e1014;
+  color: #eef1f3;
+  font-family: var(--font-jakarta), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-bricolage), system-ui, sans-serif;
+}
+
+code, pre, .mono {
+  font-family: var(--font-jetbrains), monospace;
+}
+
+::selection {
+  background: rgba(47, 224, 127, 0.25);
+  color: #eef1f3;
+}
+
+/* ─── Keyframes ─────────────────────────────────────────────── */
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(28px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(28px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes count-glow {
+  from { text-shadow: 0 0 0 transparent; }
+  to   { text-shadow: 0 0 20px rgba(47, 224, 127, 0.3); }
+}
+
+@keyframes bar-fill {
+  from { width: 0%; }
+}
+
+@keyframes float-badge-1 {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-6px); }
+}
+@keyframes float-badge-2 {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-8px); }
+}
+@keyframes float-badge-3 {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-5px); }
+}
+
+/* ─── Hero animation classes ────────────────────────────────── */
+.hero-rise {
+  opacity: 0;
+  animation: rise-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.hero-rise-1 { animation-delay: 0.05s; }
+.hero-rise-2 { animation-delay: 0.15s; }
+.hero-rise-3 { animation-delay: 0.25s; }
+.hero-rise-4 { animation-delay: 0.40s; }
+.hero-rise-5 { animation-delay: 0.55s; }
+
+/* ─── Reveal on scroll ──────────────────────────────────────── */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.reveal.revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ─── Decorative: hexagon SVG outlines ──────────────────────── */
+.hex-outline {
+  fill: none;
+  stroke: rgba(47, 224, 127, 0.06);
+  stroke-width: 1;
+}
+
+/* ─── Dotted grid texture for CTA section ───────────────────── */
+.dot-grid {
+  background-image: radial-gradient(
+    circle,
+    rgba(255, 255, 255, 0.07) 1px,
+    transparent 1px
+  );
+  background-size: 24px 24px;
+}
+
+/* ─── Scrollbar ─────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #0e1014; }
+::-webkit-scrollbar-thumb { background: #272d36; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #3a4251; }
+
+/* ─── Focus ring ────────────────────────────────────────────── */
+:focus-visible {
+  outline: 2px solid #2fe07f;
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* ─── Admin utility ─────────────────────────────────────────── */
+.admin-input {
+  width: 100%;
+  background: #181c23;
+  border: 1px solid #272d36;
+  border-radius: 10px;
+  padding: 10px 14px;
+  color: #eef1f3;
+  font-family: var(--font-jakarta), system-ui, sans-serif;
+  font-size: 14px;
+  transition: border-color 0.2s;
+}
+.admin-input:focus {
+  outline: none;
+  border-color: #2fe07f;
+}
+.admin-input::placeholder {
+  color: #636b78;
+}
